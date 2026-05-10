@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>COP Summary</title>
+</head>
+
+<body>
+
+<h1>COP Summary Per Order</h1>
+
+<table border="1">
+
+<tr>
+
+    <th>Vendor</th>
+    <th>Order</th>
+    <th>Invoice Count</th>
+    <th>Total Invoice Amount</th>
+    <th>Total COP Amount</th>
+
+</tr>
+
+{% for row in rows %}
+
+<tr>
+
+    <td>{{ row[0] }}</td>
+    <td>{{ row[1] }}</td>
+    <td>{{ row[2] }}</td>
+    <td>{{ row[3] }}</td>
+    <td>{{ row[4] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Invoice</title>
+</head>
+
+<body>
+
+<h1>Add Invoice</h1>
+
+<form method="POST">
+
+    <label>Order</label>
+
+    <select name="order_id">
+
+        {% for order in orders %}
+
+<option value="{{ order[0] }}">
+    Order #{{ order[0] }}
+    |
+    {{ order[1] }}
+    |
+    Client: {{ order[2] }}
+    |
+    Vendor: {{ order[3] }}
+</option>
+
+        {% endfor %}
+
+    </select>
+
+    <br><br>
+
+    <input
+        type="text"
+        name="invoice_number"
+        placeholder="Invoice Number"
+        required
+    >
+
+    <br><br>
+
+    <input
+        type="number"
+        step="0.01"
+        name="invoice_amount"
+        placeholder="Invoice Amount"
+        required
+    >
+
+    <br><br>
+
+    <input
+        type="date"
+        name="due_date"
+    >
+
+    <br><br>
+
+    <button type="submit">
+        Save Invoice
+    </button>
+
+</form>
+
+</body>
+</html>

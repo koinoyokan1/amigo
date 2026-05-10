@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-page">
+
+    <!-- ================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ================================= -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h1 class="page-title">
+                Add Client
+            </h1>
+
+            <p>
+                Create and manage furnishing clients
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ================================= -->
+    <!-- FORM CARD -->
+    <!-- ================================= -->
+
+    <div class="form-card">
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+                <!-- ===================== -->
+                <!-- CLIENT NAME -->
+                <!-- ===================== -->
+
+                <div class="form-group">
+
+                    <label>
+                        Client Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Enter client name"
+                        required
+                    >
+
+                </div>
+
+                <!-- ===================== -->
+                <!-- EMAIL -->
+                <!-- ===================== -->
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter email"
+                    >
+
+                </div>
+
+                <!-- ===================== -->
+                <!-- PHONE -->
+                <!-- ===================== -->
+
+                <div class="form-group">
+
+                    <label>
+                        Phone
+                    </label>
+
+                    <input
+                        type="text"
+                        name="phone"
+                        placeholder="Enter phone number"
+                    >
+
+                </div>
+
+                <!-- ===================== -->
+                <!-- ADDRESS -->
+                <!-- ===================== -->
+
+                <div class="form-group full-width">
+
+                    <label>
+                        Address
+                    </label>
+
+                    <textarea
+                        name="address"
+                        placeholder="Enter address"
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+            <!-- ===================== -->
+            <!-- BUTTON -->
+            <!-- ===================== -->
+
+            <div class="button-row">
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Save Client
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ================================= -->
+<!-- HERO -->
+<!-- ================================= -->
+
+<div class="hero">
+
+    <h1>
+        Procurement & Furnishing Management
+    </h1>
+
+    <p>
+        Manage clients, vendors, furnishing orders,
+        invoices, and consultant approvals through
+        a centralized enterprise dashboard.
+    </p>
+
+</div>
+
+<!-- ================================= -->
+<!-- DASHBOARD CARDS -->
+<!-- ================================= -->
+
+<div class="cards">
+
+    <div class="card">
+
+        <h3>Total Clients</h3>
+
+        <div class="number">
+            {{ client_count }}
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Total Vendors</h3>
+
+        <div class="number">
+            {{ vendor_count }}
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Total Orders</h3>
+
+        <div class="number">
+            {{ order_count }}
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Total Invoices</h3>
+
+        <div class="number">
+            {{ invoice_count }}
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,362 @@
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f4f6;
+    color: #111827;
+}
+
+/* =======================================
+   TOP NAVBAR
+======================================= */
+
+.navbar {
+    background: #111827;
+    color: white;
+    padding: 20px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    color: #60a5fa;
+}
+
+/* =======================================
+   MAIN CONTENT
+======================================= */
+
+.container {
+    padding: 40px;
+}
+
+/* =======================================
+   HERO SECTION
+======================================= */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #1e3a8a,
+        #2563eb
+    );
+
+    color: white;
+
+    padding: 60px;
+
+    border-radius: 20px;
+
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: 48px;
+}
+
+.hero p {
+    margin-top: 15px;
+    font-size: 18px;
+    max-width: 700px;
+}
+
+/* =======================================
+   DASHBOARD CARDS
+======================================= */
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 25px;
+}
+
+.card {
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 4px 15px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+    margin: 0;
+    color: #6b7280;
+    font-size: 16px;
+}
+
+.card .number {
+    margin-top: 15px;
+
+    font-size: 40px;
+
+    font-weight: bold;
+
+    color: #111827;
+}
+
+/* =======================================
+   PAGE TITLE
+======================================= */
+
+.page-title {
+
+    font-size: 36px;
+
+    margin-bottom: 30px;
+
+    color: #111827;
+}
+
+/* =======================================
+   TABLE STYLING
+======================================= */
+
+.table-container {
+
+    background: white;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 4px 15px rgba(0,0,0,0.08);
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+thead {
+
+    background: #111827;
+
+    color: white;
+}
+
+th {
+
+    text-align: left;
+
+    padding: 18px;
+
+    font-size: 15px;
+}
+
+td {
+
+    padding: 18px;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+tbody tr:hover {
+
+    background: #f9fafb;
+}
+
+/* =======================================
+   PAGE HEADER
+======================================= */
+
+.page-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+}
+
+/* =======================================
+   ADD BUTTON
+======================================= */
+
+.add-btn {
+
+    background: #2563eb;
+
+    color: white;
+
+    padding: 12px 20px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.add-btn:hover {
+
+    background: #1d4ed8;
+}
+
+/* =======================================
+   FORM PAGE
+======================================= */
+
+.form-page {
+
+    max-width: 1000px;
+
+    margin: auto;
+}
+
+/* =======================================
+   FORM CARD
+======================================= */
+
+.form-card {
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 40px;
+
+    box-shadow:
+        0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* =======================================
+   FORM GRID
+======================================= */
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 25px;
+}
+
+/* =======================================
+   FORM GROUP
+======================================= */
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.form-group label {
+
+    margin-bottom: 10px;
+
+    font-weight: bold;
+
+    color: #374151;
+}
+
+.form-group input,
+.form-group textarea {
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    border: 1px solid #d1d5db;
+
+    font-size: 15px;
+
+    background: #f9fafb;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37,99,235,0.15);
+}
+
+.form-group textarea {
+
+    min-height: 130px;
+}
+
+/* =======================================
+   FULL WIDTH
+======================================= */
+
+.full-width {
+
+    grid-column: 1 / -1;
+}
+
+/* =======================================
+   BUTTON ROW
+======================================= */
+
+.button-row {
+
+    margin-top: 30px;
+
+    display: flex;
+
+    justify-content: flex-end;
+}
+
+/* =======================================
+   SAVE BUTTON
+======================================= */
+
+.save-btn {
+
+    background: #2563eb;
+
+    color: white;
+
+    border: none;
+
+    padding: 14px 26px;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.save-btn:hover {
+
+    background: #1d4ed8;
+}

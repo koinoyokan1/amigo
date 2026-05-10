@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ================================= -->
+<!-- HEADER -->
+<!-- ================================= -->
+
+<div class="page-header">
+
+    <h1 class="page-title">
+        Clients
+    </h1>
+
+    <a
+        href="/add-client"
+        class="add-btn"
+    >
+        + Add Client
+    </a>
+
+</div>
+
+<!-- ================================= -->
+<!-- TABLE -->
+<!-- ================================= -->
+
+<div class="table-container">
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Client Name</th>
+
+                <th>Email</th>
+
+                <th>Phone</th>
+
+                <th>Address</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for row in rows %}
+
+            <tr>
+
+                <td>{{ row[0] }}</td>
+
+                <td>{{ row[1] }}</td>
+
+                <td>{{ row[2] }}</td>
+
+                <td>{{ row[3] }}</td>
+
+                <td>{{ row[4] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

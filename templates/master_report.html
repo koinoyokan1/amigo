@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Master Report</title>
+</head>
+
+<body>
+
+<h1>Client Master Report</h1>
+
+<!-- ===================================== -->
+<!-- CLIENT DROPDOWN -->
+<!-- ===================================== -->
+
+<form method="POST">
+
+    <label>Select Client:</label>
+
+    <select name="client_id" required>
+
+        <option value="">
+            -- Select Client --
+        </option>
+
+        {% for client in clients %}
+
+        <option
+            value="{{ client[0] }}"
+            {% if selected_client_id == client[0]|string %}
+                selected
+            {% endif %}
+        >
+
+            {{ client[1] }}
+
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <button type="submit">
+        Generate Report
+    </button>
+
+</form>
+
+<br><br>
+
+<!-- ===================================== -->
+<!-- REPORT TABLE -->
+<!-- ===================================== -->
+
+{% if rows %}
+
+<table border="1">
+
+    <tr>
+
+        <th>Vendor</th>
+
+        <th>Total Order Amount</th>
+
+        <th>Total Invoice Amount</th>
+
+        <th>Total COP Amount</th>
+
+    </tr>
+
+    {% for row in rows %}
+
+    <tr>
+
+        <td>{{ row[0] }}</td>
+
+        <td>{{ row[1] }}</td>
+
+        <td>{{ row[2] }}</td>
+
+        <td>{{ row[3] }}</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endif %}
+
+</body>
+
+</html>
