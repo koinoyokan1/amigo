@@ -1,41 +1,65 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Orders</title>
-</head>
+{% block content %}
 
-<body>
+<div class="page-header">
 
-<h1>Orders</h1>
+    <h1 class="page-title">
+        Orders
+    </h1>
 
-<table border="1">
+    <a href="/add-order" class="add-btn">
+        + Add Order
+    </a>
 
-<tr>
-    <th>ID</th>
-    <th>Client</th>
-    <th>Vendor</th>
-    <th>Order</th>
-    <th>Amount</th>
-    <th>Status</th>
-</tr>
+</div>
 
-{% for row in rows %}
+<div class="table-container">
 
-<tr>
+    <table>
 
-    <td>{{ row[0] }}</td>
-    <td>{{ row[1] }}</td>
-    <td>{{ row[2] }}</td>
-    <td>{{ row[3] }}</td>
-    <td>{{ row[4] }}</td>
-    <td>{{ row[5] }}</td>
+        <thead>
 
-</tr>
+            <tr>
 
-{% endfor %}
+                <th>ID</th>
 
-</table>
+                <th>Client</th>
 
-</body>
-</html>
+                <th>Vendor</th>
+
+                <th>Order Name</th>
+
+                <th>Amount</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for row in rows %}
+
+            <tr>
+
+                <td>{{ row[0] }}</td>
+
+                <td>{{ row[1] }}</td>
+
+                <td>{{ row[2] }}</td>
+
+                <td>{{ row[3] }}</td>
+
+                <td>₹ {{ row[4] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,79 +1,141 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Add Order</title>
-</head>
+{% block content %}
 
-<body>
+<div class="form-page">
 
-<h1>Add Order</h1>
+    <div class="page-header">
 
-<form method="POST">
+        <div>
 
-    <label>Client</label>
+            <h1 class="page-title">
+                Add Order
+            </h1>
 
-    <select name="client_id">
+            <p>
+                Create furnishing procurement orders
+            </p>
 
-        {% for client in clients %}
+        </div>
 
-        <option value="{{ client[0] }}">
-            {{ client[1] }}
-        </option>
+    </div>
 
-        {% endfor %}
+    <div class="form-card">
 
-    </select>
+        <form method="POST">
 
-    <br><br>
+            <div class="form-grid">
 
-    <label>Vendor</label>
+                <!-- ===================== -->
+                <!-- CLIENT -->
+                <!-- ===================== -->
 
-    <select name="vendor_id">
+                <div class="form-group">
 
-        {% for vendor in vendors %}
+                    <label>
+                        Client
+                    </label>
 
-        <option value="{{ vendor[0] }}">
-            {{ vendor[1] }}
-        </option>
+                    <select
+                        name="client_id"
+                        required
+                    >
 
-        {% endfor %}
+                        {% for client in clients %}
 
-    </select>
+                        <option value="{{ client[0] }}">
+                            {{ client[1] }}
+                        </option>
 
-    <br><br>
+                        {% endfor %}
 
-    <input
-        type="text"
-        name="order_name"
-        placeholder="Order Name"
-        required
-    >
+                    </select>
 
-    <br><br>
+                </div>
 
-    <textarea
-        name="description"
-        placeholder="Description"
-    ></textarea>
+                <!-- ===================== -->
+                <!-- VENDOR -->
+                <!-- ===================== -->
 
-    <br><br>
+                <div class="form-group">
 
-    <input
-        type="number"
-        step="0.01"
-        name="total_amount"
-        placeholder="Total Amount"
-        required
-    >
+                    <label>
+                        Vendor
+                    </label>
 
-    <br><br>
+                    <select
+                        name="vendor_id"
+                        required
+                    >
 
-    <button type="submit">
-        Save Order
-    </button>
+                        {% for vendor in vendors %}
 
-</form>
+                        <option value="{{ vendor[0] }}">
+                            {{ vendor[1] }}
+                        </option>
 
-</body>
-</html>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <!-- ===================== -->
+                <!-- ORDER NAME -->
+                <!-- ===================== -->
+
+                <div class="form-group">
+
+                    <label>
+                        Order Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="order_name"
+                        placeholder="Enter order name"
+                        required
+                    >
+
+                </div>
+
+                <!-- ===================== -->
+                <!-- ORDER AMOUNT -->
+                <!-- ===================== -->
+
+                <div class="form-group">
+
+                    <label>
+                        Order Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        name="amount"
+                        placeholder="Enter amount"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="button-row">
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Save Order
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

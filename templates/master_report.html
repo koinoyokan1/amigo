@@ -1,93 +1,112 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Master Report</title>
-</head>
+{% block content %}
 
-<body>
+<div class="page-header">
 
-<h1>Client Master Report</h1>
+    <h1 class="page-title">
+        Financial Reports
+    </h1>
 
-<!-- ===================================== -->
-<!-- CLIENT DROPDOWN -->
-<!-- ===================================== -->
+</div>
 
-<form method="POST">
+<div class="form-card">
 
-    <label>Select Client:</label>
+    <form method="POST">
 
-    <select name="client_id" required>
+        <div class="form-grid">
 
-        <option value="">
-            -- Select Client --
-        </option>
+            <div class="form-group">
 
-        {% for client in clients %}
+                <label>
+                    Select Client
+                </label>
 
-        <option
-            value="{{ client[0] }}"
-            {% if selected_client_id == client[0]|string %}
-                selected
-            {% endif %}
-        >
+                <select name="client_id" required>
 
-            {{ client[1] }}
+                    <option value="">
+                        -- Select Client --
+                    </option>
 
-        </option>
+                    {% for client in clients %}
 
-        {% endfor %}
+                    <option
+                        value="{{ client[0] }}"
+                    >
+                        {{ client[1] }}
+                    </option>
 
-    </select>
+                    {% endfor %}
 
-    <button type="submit">
-        Generate Report
-    </button>
+                </select>
 
-</form>
+            </div>
+
+        </div>
+
+        <div class="button-row">
+
+            <button
+                type="submit"
+                class="save-btn"
+            >
+                Generate Report
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
 
 <br><br>
 
-<!-- ===================================== -->
-<!-- REPORT TABLE -->
-<!-- ===================================== -->
-
 {% if rows %}
 
-<table border="1">
+<div class="table-container">
 
-    <tr>
+    <table>
 
-        <th>Vendor</th>
+        <thead>
 
-        <th>Total Order Amount</th>
+            <tr>
 
-        <th>Total Invoice Amount</th>
+                <th>Vendor</th>
 
-        <th>Total COP Amount</th>
+                <th>Total Order Amount</th>
 
-    </tr>
+                <th>Total Invoice Amount</th>
 
-    {% for row in rows %}
+                <th>Total COP Amount</th>
 
-    <tr>
+            </tr>
 
-        <td>{{ row[0] }}</td>
+        </thead>
 
-        <td>{{ row[1] }}</td>
+        <tbody>
 
-        <td>{{ row[2] }}</td>
+            {% for row in rows %}
 
-        <td>{{ row[3] }}</td>
+            <tr>
 
-    </tr>
+                <td>{{ row[0] }}</td>
 
-    {% endfor %}
+                <td>₹ {{ row[1] }}</td>
 
-</table>
+                <td>₹ {{ row[2] }}</td>
+
+                <td>₹ {{ row[3] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
 
 {% endif %}
 
-</body>
-
-</html>
+{% endblock %}

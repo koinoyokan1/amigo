@@ -12,6 +12,10 @@ app = Flask(__name__)
 initialize_database()
 
 
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
 @app.route("/")
 def home():
 

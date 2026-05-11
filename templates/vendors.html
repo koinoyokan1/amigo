@@ -1,37 +1,65 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Vendors</title>
-</head>
+{% block content %}
 
-<body>
+<div class="page-header">
 
-<h1>Vendors</h1>
+    <h1 class="page-title">
+        Vendors
+    </h1>
 
-<table border="1">
+    <a href="/add-vendor" class="add-btn">
+        + Add Vendor
+    </a>
 
-<tr>
-    <th>ID</th>
-    <th>Name</th>
-    <th>Phone</th>
-    <th>Email</th>
-</tr>
+</div>
 
-{% for row in rows %}
+<div class="table-container">
 
-<tr>
+    <table>
 
-    <td>{{ row[0] }}</td>
-    <td>{{ row[1] }}</td>
-    <td>{{ row[2] }}</td>
-    <td>{{ row[3] }}</td>
+        <thead>
 
-</tr>
+            <tr>
 
-{% endfor %}
+                <th>ID</th>
 
-</table>
+                <th>Name</th>
 
-</body>
-</html>
+                <th>Email</th>
+
+                <th>Phone</th>
+
+                <th>Address</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for row in rows %}
+
+            <tr>
+
+                <td>{{ row[0] }}</td>
+
+                <td>{{ row[1] }}</td>
+
+                <td>{{ row[2] }}</td>
+
+                <td>{{ row[3] }}</td>
+
+                <td>{{ row[4] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

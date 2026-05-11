@@ -1,64 +1,101 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Create COP</title>
-</head>
+{% block content %}
 
-<body>
+<div class="form-page">
 
-<h1>Create Certificate of Payment</h1>
+    <div class="page-header">
 
-<form method="POST">
+        <div>
 
-    <label>Invoice</label>
+            <h1 class="page-title">
+                Create Certificate Of Payment
+            </h1>
 
-    <select name="invoice_id">
+            <p>
+                Approve invoice payments for clients
+            </p>
 
-        {% for invoice in invoices %}
+        </div>
 
-<option value="{{ invoice[0] }}">
+    </div>
 
-    Vendor: {{ invoice[3] }}
+    <div class="form-card">
 
-    |
+        <form method="POST">
 
-    Order: {{ invoice[2] }}
+            <div class="form-grid">
 
-    |
+                <!-- ===================== -->
+                <!-- INVOICE -->
+                <!-- ===================== -->
 
-    Invoice: {{ invoice[1] }}
+                <div class="form-group">
 
-</option>
+                    <label>
+                        Select Invoice
+                    </label>
 
-        {% endfor %}
+                    <select
+                        name="invoice_id"
+                        required
+                    >
 
-    </select>
+                        {% for invoice in invoices %}
 
-    <br><br>
+                        <option value="{{ invoice[0] }}">
 
-    <input
-        type="number"
-        step="0.01"
-        name="approved_amount"
-        placeholder="Approved Amount"
-        required
-    >
+                            {{ invoice[1] }}
+                            |
+                            {{ invoice[2] }}
+                            |
+                            {{ invoice[3] }}
 
-    <br><br>
+                        </option>
 
-    <textarea
-        name="remarks"
-        placeholder="Remarks"
-    ></textarea>
+                        {% endfor %}
 
-    <br><br>
+                    </select>
 
-    <button type="submit">
-        Create COP
-    </button>
+                </div>
 
-</form>
+                <!-- ===================== -->
+                <!-- COP AMOUNT -->
+                <!-- ===================== -->
 
-</body>
-</html>
+                <div class="form-group">
+
+                    <label>
+                        COP Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        name="amount"
+                        placeholder="Enter approved amount"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="button-row">
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Create COP
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

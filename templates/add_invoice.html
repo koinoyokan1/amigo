@@ -1,69 +1,120 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Add Invoice</title>
-</head>
+{% block content %}
 
-<body>
+<div class="form-page">
 
-<h1>Add Invoice</h1>
+    <div class="page-header">
 
-<form method="POST">
+        <div>
 
-    <label>Order</label>
+            <h1 class="page-title">
+                Add Invoice
+            </h1>
 
-    <select name="order_id">
+            <p>
+                Create invoices against furnishing orders
+            </p>
 
-        {% for order in orders %}
+        </div>
 
-<option value="{{ order[0] }}">
-    Order #{{ order[0] }}
-    |
-    {{ order[1] }}
-    |
-    Client: {{ order[2] }}
-    |
-    Vendor: {{ order[3] }}
-</option>
+    </div>
 
-        {% endfor %}
+    <div class="form-card">
 
-    </select>
+        <form method="POST">
 
-    <br><br>
+            <div class="form-grid">
 
-    <input
-        type="text"
-        name="invoice_number"
-        placeholder="Invoice Number"
-        required
-    >
+                <!-- ===================== -->
+                <!-- ORDER -->
+                <!-- ===================== -->
 
-    <br><br>
+                <div class="form-group">
 
-    <input
-        type="number"
-        step="0.01"
-        name="invoice_amount"
-        placeholder="Invoice Amount"
-        required
-    >
+                    <label>
+                        Select Order
+                    </label>
 
-    <br><br>
+                    <select
+                        name="order_id"
+                        required
+                    >
 
-    <input
-        type="date"
-        name="due_date"
-    >
+                        {% for order in orders %}
 
-    <br><br>
+                        <option value="{{ order[0] }}">
 
-    <button type="submit">
-        Save Invoice
-    </button>
+                            {{ order[1] }}
+                            |
+                            {{ order[2] }}
+                            |
+                            {{ order[3] }}
 
-</form>
+                        </option>
 
-</body>
-</html>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <!-- ===================== -->
+                <!-- INVOICE NAME -->
+                <!-- ===================== -->
+
+                <div class="form-group">
+
+                    <label>
+                        Invoice Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="invoice_name"
+                        placeholder="Enter invoice name"
+                        required
+                    >
+
+                </div>
+
+                <!-- ===================== -->
+                <!-- AMOUNT -->
+                <!-- ===================== -->
+
+                <div class="form-group">
+
+                    <label>
+                        Invoice Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        name="amount"
+                        placeholder="Enter amount"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="button-row">
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Save Invoice
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
